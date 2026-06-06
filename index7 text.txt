@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMI Jewels</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+body{
+font-family:'Montserrat',sans-serif;
+background:linear-gradient(135deg,#f3f3f5,#dedee3);
+color:#333;
+overflow-x:hidden;
+position:relative;
+}
+
+/* ===== SILVER DIAMOND GLITTER (NEW ADDITION ONLY) ===== */
+.glitter-layer{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+overflow:hidden;
+z-index:9999;
+}
+
+.glitter{
+position:absolute;
+width:2.5px;
+height:2.5px;
+background:radial-gradient(circle,#ffffff,#f2f2f2,#d9d9d9,#bfbfbf,transparent);
+border-radius:50%;
+opacity:0;
+mix-blend-mode:screen;
+box-shadow:
+0 0 4px #ffffff,
+0 0 10px #e6e6e6,
+0 0 14px rgba(255,255,255,0.7),
+0 0 18px rgba(200,200,200,0.5);
+animation:fall 5s linear forwards;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-10vh) translateX(0) scale(0.3);
+opacity:0;
+}
+10%{opacity:1;}
+100%{
+transform:translateY(110vh) translateX(25px) scale(1.4);
+opacity:0;
+}
+}
+
+header{
+position:fixed;top:0;left:0;width:100%;padding:20px 40px;background:#fff;
+border-bottom:1px solid rgba(255,20,147,.08);display:flex;justify-content:center;
+align-items:center;z-index:1000;
+}
+
+.logo{display:flex;align-items:center;justify-content:center;gap:8px;}
+.logo .ami{font-family:"Arial Black",Arial,sans-serif;font-size:70px;color:deeppink;}
+.logo .jewels{font-family:"Vivaldi",cursive;font-size:70px;color:blue;}
+.diamond-logo{width:70px;height:auto;margin-left:5px;}
+
+nav{
+position:fixed;top:120px;left:0;width:100%;background:#fff;padding:15px 0;
+z-index:999;box-shadow:0 2px 10px rgba(0,0,0,.05);
+}
+nav ul{display:flex;justify-content:center;gap:40px;list-style:none;}
+nav a{text-decoration:none;color:#444;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:2px;cursor:pointer;}
+nav a:hover{color:deeppink;}
+
+.hero{
+height:90vh;margin-top:180px;
+background:linear-gradient(135deg,rgba(0,0,0,.35),rgba(255,20,147,.15)),url('image.jpg');
+background-size:cover;background-position:center;
+display:flex;justify-content:center;align-items:center;text-align:center;padding:20px;
+}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:72px;letter-spacing:14px;color:white;margin-bottom:20px;}
+.hero p{color:white;font-size:18px;margin-bottom:40px;}
+
+.btn{display:inline-block;padding:18px 50px;background:deeppink;color:white;text-decoration:none;border-radius:50px;}
+
+.collections{padding:130px 80px;text-align:center;}
+.section-sub{color:#888;letter-spacing:4px;margin-bottom:15px;}
+.collections h2{font-family:'Cormorant Garamond',serif;font-size:52px;color:deeppink;margin-bottom:70px;}
+
+.collection-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:35px;}
+.card{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 10px 35px rgba(0,0,0,.08);cursor:pointer;}
+.card img{width:100%;height:420px;object-fit:cover;}
+.card-content{padding:30px;}
+
+.story{display:flex;align-items:center;gap:80px;padding:120px 80px;background:#f2f2f2;}
+.story img{width:50%;border-radius:24px;}
+.story-text{width:50%;}
+.story-text h2{font-family:'Cormorant Garamond',serif;font-size:60px;color:deeppink;}
+
+.banner{
+padding:120px 20px;text-align:center;
+background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),url('luxury.jpg');
+background-size:cover;background-position:center;color:silver;
+}
+.banner h2{font-family:'Cormorant Garamond',serif;font-size:72px;}
+
+footer{background:#e6e6e6;text-align:center;padding:90px 30px;}
+footer h2{font-family:'Arial Black',sans-serif;font-size:20px;color:gray;}
+footer p{color:#222;margin:12px 0;}
+
+.modal{
+display:none;position:fixed;top:0;left:0;width:100%;height:100%;
+background:rgba(0,0,0,.8);justify-content:center;align-items:center;z-index:2000;
+}
+.modal-content{background:#fff;width:85%;max-width:900px;padding:20px;border-radius:15px;}
+.close{float:right;font-size:28px;cursor:pointer;}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin-top:20px;}
+.gallery img{width:100%;height:180px;object-fit:cover;border-radius:10px;}
+</style>
+</head>
+
+<body>
+
+<!-- GLITTER LAYER (ONLY ADDITION) -->
+<div class="glitter-layer"></div>
+
+<header>
+<div class="logo">
+<span class="ami">AMI</span>
+<span class="jewels">Jewels</span>
+<img src="logo2.png" alt="AMI Logo" class="diamond-logo">
+</div>
+</header>
+
+<nav>
+<ul>
+<li><a onclick="openCategory('bracelets')">Bracelets</a></li>
+<li><a onclick="openCategory('earrings')">Earrings</a></li>
+<li><a onclick="openCategory('rings')">Rings</a></li>
+<li><a onclick="openCategory('necklaces')">Necklaces</a></li>
+<li><a onclick="openCategory('pendants')">Pendants</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<section class="hero">
+<div>
+<h1>ELEGANCE</h1>
+<p>Luxury jewelry crafted with timeless beauty and modern sophistication.</p>
+<a href="#" class="btn">EXPLORE COLLECTION</a>
+</div>
+</section>
+
+<section class="collections">
+<div class="section-sub">LUXURY COLLECTIONS</div>
+<h2>Featured Collections</h2>
+
+<div class="collection-grid">
+<div class="card"><img src="bracelet.jpg"><div class="card-content"><h3>Royal Bracelets</h3></div></div>
+<div class="card"><img src="earring.jpg"><div class="card-content"><h3>Luxury Earrings</h3></div></div>
+<div class="card"><img src="ring.jpg"><div class="card-content"><h3>Diamond Rings</h3></div></div>
+<div class="card"><img src="necklace.jpg"><div class="card-content"><h3>Necklaces</h3></div></div>
+</div>
+</section>
+
+<section class="story">
+<img src="store.jpg" alt="Store">
+<div class="story-text">
+<h2>Crafted with Perfection</h2>
+<p>Every AMI Jewels piece reflects elegance, luxury, and timeless artistry.</p>
+</div>
+</section>
+
+<section class="banner">
+<h2>Luxury Beyond Time</h2>
+</section>
+
+<footer id="contact">
+<h2>AMI JEWELS</h2>
+<p>Unit 207, Phase 1, 2nd Floor, Greenhills Mall, Ortigas Ave., San Juan City, Metro Manila, Philippines 1502</p>
+<p>Telefax: (632) 8705-1373</p>
+<p>Mobile: +63 917 534 5814 | +63 917 810 0225</p>
+<p>Email: <a href="mailto:sales@amijewels.com">sales@amijewels.com</a></p>
+</footer>
+
+<div class="modal" id="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal()">&times;</span>
+<h2 id="title"></h2>
+<div class="gallery" id="gallery"></div>
+</div>
+</div>
+
+<script>
+const data={
+bracelets:["bracelet1.jpg","bracelet2.jpg","bracelet3.jpg","bracelet4.jpg"],
+earrings:["earring1.jpg","earring2.jpg","earring3.jpg"],
+rings:["ring1.jpg","ring2.jpg","ring3.jpg"],
+necklaces:["necklace1.jpg","necklace2.jpg","necklace3.jpg"],
+pendants:["pendant1.jpg","pendant2.jpg","pendant3.jpg"]
+};
+
+function openCategory(cat){
+document.getElementById("modal").style.display="flex";
+document.getElementById("title").innerText=cat.toUpperCase();
+let gallery=document.getElementById("gallery");
+gallery.innerHTML="";
+(data[cat]||[]).forEach(img=>{
+let image=document.createElement("img");
+image.src=img;
+gallery.appendChild(image);
+});
+}
+
+function closeModal(){
+document.getElementById("modal").style.display="none";
+}
+
+/* ===== GLITTER EFFECT ===== */
+function createGlitter(){
+const g=document.createElement("div");
+g.className="glitter";
+
+g.style.left=Math.random()*window.innerWidth+"px";
+g.style.top="-10px";
+
+let size=Math.random()*2.5+1.2;
+g.style.width=size+"px";
+g.style.height=size+"px";
+
+g.style.animationDuration=(4+Math.random()*3)+"s";
+
+document.querySelector(".glitter-layer").appendChild(g);
+setTimeout(()=>g.remove(),9000);
+}
+
+setInterval(createGlitter,80);
+</script>
+
+</body>
+</html>
